@@ -28,6 +28,8 @@ jobs:
     permissions:
       actions: read
       contents: write
+    outputs:
+      version: ${{ steps.publish.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,8 +43,21 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: Publish the verified version
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: bash .github/scripts/publish-release.sh auto
+
+  # Runs after Modrinth and GitHub are done, so a CurseForge failure never blocks a release.
+  curseforge:
+    needs: publish
+    if: needs.publish.outputs.version != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/curseforge.yml
+    with:
+      version: ${{ needs.publish.outputs.version }}
+    secrets:
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}

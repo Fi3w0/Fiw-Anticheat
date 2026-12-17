@@ -4,6 +4,7 @@
 # usage: publish-release.sh auto|recover
 #   auto     after a successful Build on main; does nothing when the version is already tagged
 #   recover  manual or tag-driven (re)publish of the checked-out version
+# Writes `version` to GITHUB_OUTPUT once it published, which starts the CurseForge upload.
 # Needs GH_TOKEN and MODRINTH_TOKEN. RELEASE_SHA is the commit to tag (default: HEAD).
 set -euo pipefail
 # shellcheck source=common.sh
@@ -66,3 +67,4 @@ else
   gh release create "$TAG" release/*.jar "${placement[@]}" \
     --title "$DISPLAY_NAME $VERSION" --notes-file RELEASE_NOTES.md ${channel[@]+"${channel[@]}"}
 fi
+echo "version=$VERSION" >> "${GITHUB_OUTPUT:-/dev/stdout}"

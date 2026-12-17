@@ -19,3 +19,13 @@ target_modules_json() {
     printf '%s\n' "$module"
   done | jq -R . | jq -sc .
 }
+
+# Loader name as both stores show it.
+loader_label() {
+  case "$1" in
+    fabric) echo "Fabric" ;;
+    neoforge) echo "NeoForge" ;;
+    forge) echo "Forge" ;;
+    *) echo "$1" ;;
+  esac
+}

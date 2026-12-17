@@ -4,6 +4,10 @@
 
 # Modrinth project id or slug. Publishing refuses to run while this is empty.
 MODRINTH_PROJECT="BUXFUwPg"
+# CurseForge project id (a number). CurseForge is skipped while this is empty.
+CURSEFORGE_PROJECT=""
+# Where the mod runs, as CurseForge tags: "Server", "Client" or "Client Server".
+CURSEFORGE_ENVIRONMENT="Client Server"
 # release, beta or alpha. Anything but release is also a GitHub pre-release.
 RELEASE_TYPE="release"
 # Name used in release and version titles.

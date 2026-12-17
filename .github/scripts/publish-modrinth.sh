@@ -10,7 +10,8 @@ DESCRIPTION_FILE="${DESCRIPTION_FILE:-MODRINTH.md}"
 MODRINTH_TOKEN="${MODRINTH_TOKEN:?MODRINTH_TOKEN is required}"
 
 # Provides project metadata, the release channel and the target matrix.
-source "$(dirname "$0")/targets.sh"
+# shellcheck source=common.sh
+source "$(dirname "$0")/common.sh"
 case "$RELEASE_TYPE" in
   release|beta|alpha) ;;
   *) echo "::error::RELEASE_TYPE must be release, beta or alpha (got '$RELEASE_TYPE')" >&2; exit 1 ;;
@@ -82,15 +83,6 @@ dependencies_for() {
       if $loader != "fabric" and $runtime == "external" then {project_id:$kff, dependency_type:"required"} else empty end,
       if $optional_lp == "true" then {project_id:$lp, dependency_type:"optional"} else empty end
     ]'
-}
-
-loader_label() {
-  case "$1" in
-    fabric) echo "Fabric" ;;
-    neoforge) echo "NeoForge" ;;
-    forge) echo "Forge" ;;
-    *) echo "$1" ;;
-  esac
 }
 
 for target in "${TARGETS[@]}"; do

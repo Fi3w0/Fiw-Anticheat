@@ -1,0 +1,45 @@
+name: CurseForge
+
+# Uploads the jars of an existing GitHub release to CurseForge; nothing is rebuilt. Auto release
+# and Release call it after publishing. Run it by hand to send a version that is already out, or
+# to finish one that failed half way.
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version to upload
+        required: true
+        type: string
+    secrets:
+      CURSEFORGE_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version, for example 1.2.0 (empty uses the project version)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curseforge
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload to CurseForge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Upload the released jars
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: bash .github/scripts/publish-curseforge.sh "$VERSION"
