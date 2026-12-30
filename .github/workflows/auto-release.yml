@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Publish to Modrinth and GitHub
+    name: Publish the release
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
@@ -50,7 +50,7 @@ jobs:
           RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: bash .github/scripts/publish-release.sh auto
 
-  # Runs after Modrinth and GitHub are done, so a CurseForge failure never blocks a release.
+  # Runs after the GitHub release is done, so a CurseForge failure never blocks a release.
   curseforge:
     needs: publish
     if: needs.publish.outputs.version != ''

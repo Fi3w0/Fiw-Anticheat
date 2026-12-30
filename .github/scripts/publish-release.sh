@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Publishes the verified jars in release/: every Modrinth version first (ones that already
-# exist are skipped, so a failed run can simply be repeated), then the GitHub release and tag.
+# Publishes the verified jars in release/ as the GitHub release and tag. With PUBLISH_MODRINTH=true
+# in targets.sh every Modrinth version goes first (ones that already exist are skipped, so a failed
+# run can simply be repeated).
 # usage: publish-release.sh auto|recover
 #   auto     after a successful Build on main; does nothing when the version is already tagged
 #   recover  manual or tag-driven (re)publish of the checked-out version
 # Writes `version` to GITHUB_OUTPUT once it published, which starts the CurseForge upload.
-# Needs GH_TOKEN and MODRINTH_TOKEN. RELEASE_SHA is the commit to tag (default: HEAD).
+# Needs GH_TOKEN, and MODRINTH_TOKEN when Modrinth is on. RELEASE_SHA is the commit to tag (default: HEAD).
 set -euo pipefail
 # shellcheck source=common.sh
 source "$(dirname "$0")/common.sh"
@@ -34,7 +35,9 @@ if [ "$mode" = auto ] && [ "$tag_exists" = true ]; then
 fi
 
 : "${GH_TOKEN:?GH_TOKEN is required}"
-: "${MODRINTH_TOKEN:?MODRINTH_TOKEN is required to publish $TAG}"
+if [ "$PUBLISH_MODRINTH" = true ]; then
+  : "${MODRINTH_TOKEN:?MODRINTH_TOKEN is required to publish $TAG to Modrinth}"
+fi
 
 # The artifact is a flat folder; put each jar back where targets.sh expects it.
 found="$(find release -maxdepth 1 -name '*.jar' | wc -l | tr -d ' ')"
@@ -50,7 +53,11 @@ for target in "${TARGETS[@]}"; do
 done
 
 bash .github/scripts/release-notes.sh "$VERSION" RELEASE_NOTES.md
-VERSION="$VERSION" bash .github/scripts/publish-modrinth.sh
+if [ "$PUBLISH_MODRINTH" = true ]; then
+  VERSION="$VERSION" bash .github/scripts/publish-modrinth.sh
+else
+  echo "PUBLISH_MODRINTH is not true in .github/scripts/targets.sh; skipping Modrinth"
+fi
 
 channel=()
 if [ "$RELEASE_TYPE" != release ]; then

@@ -2,7 +2,10 @@
 # Everything the release scripts and workflows need to know about this mod. Sourced, never run.
 # The scripts and workflows themselves are identical in every Fiw mod repository.
 
-# Modrinth project id or slug. Publishing refuses to run while this is empty.
+# true also publishes to Modrinth (needs the MODRINTH_TOKEN secret). GitHub and CurseForge do not
+# depend on it.
+PUBLISH_MODRINTH="false"
+# Modrinth project id or slug. Modrinth publishing refuses to run while this is empty.
 MODRINTH_PROJECT="BUXFUwPg"
 # CurseForge project id (a number). CurseForge is skipped while this is empty.
 CURSEFORGE_PROJECT="1882120"

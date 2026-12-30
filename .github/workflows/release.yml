@@ -43,7 +43,7 @@ jobs:
       ref: ${{ needs.resolve.outputs.ref }}
 
   publish:
-    name: Publish to Modrinth and GitHub
+    name: Publish the release
     needs: [resolve, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -68,7 +68,7 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: bash .github/scripts/publish-release.sh recover
 
-  # Runs after Modrinth and GitHub are done, so a CurseForge failure never blocks a release.
+  # Runs after the GitHub release is done, so a CurseForge failure never blocks a release.
   curseforge:
     needs: publish
     if: needs.publish.outputs.version != ''
