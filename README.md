@@ -6,7 +6,6 @@
 
 **Mod verification &amp; enforcement for Minecraft servers — Fabric, Forge &amp; NeoForge**
 
-[![Modrinth](https://img.shields.io/modrinth/dt/fiw-anticheat?logo=modrinth&label=Modrinth&color=00AF5C)](https://modrinth.com/mod/fiw-anticheat)
 [![CurseForge](https://img.shields.io/badge/CurseForge-download-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1%20%7C%201.21.8%20%7C%201.21.11%20%7C%2026.1.2%20%7C%2026.3-62B47A)
 ![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%C2%B7%20Forge%20%C2%B7%20NeoForge-4C7BF3)
